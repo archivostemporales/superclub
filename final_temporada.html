@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superclub - Final de Temporada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ui-dark: #0a0b0c;
+            --ui-card: #151719;
+            --ui-accent: #00ff85; /* Verde neón EA */
+            --ui-blue: #00e5ff;
+            --ui-gold: #f1c40f;
+            --ui-red: #e74c3c;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--ui-dark);
+            background-image: radial-gradient(circle at top center, #1a2228, #0a0b0c);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER & PROGRESS */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--ui-accent);
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .header-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .progress-step.active { background: var(--ui-accent); box-shadow: 0 0 10px var(--ui-accent); }
+        .progress-step.completed { background: var(--ui-blue); }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 850px;
+            background: var(--ui-card);
+            border: 1px solid #333;
+            border-top: 4px solid var(--ui-accent);
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            animation: slideUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .screen.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .phase-tag {
+            display: inline-block;
+            background: #222;
+            color: var(--ui-accent);
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border: 1px solid var(--ui-accent);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+        }
+
+        .content-box {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .content-box ul {
+            background: rgba(0,0,0,0.4);
+            padding: 20px 20px 20px 40px;
+            border-radius: 5px;
+            border-left: 2px solid var(--ui-blue);
+        }
+
+        .content-box li { margin-bottom: 10px; }
+        .highlight { color: var(--ui-accent); font-weight: bold; }
+        .highlight-gold { color: var(--ui-gold); font-weight: bold; }
+        .highlight-red { color: var(--ui-red); font-weight: bold; }
+
+        /* FOOTER / CONTROLS */
+        footer {
+            background: #000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+        }
+
+        .btn {
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            padding: 12px 30px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .btn:hover { background: #333; border-color: white; }
+        .btn-primary { background: var(--ui-accent); color: black; border: none; }
+        .btn-primary:hover { background: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="header-title">Cierre de Temporada</h1>
+    <div class="progress-container" id="progressBar">
+        <div class="progress-step active" title="El Campeón"></div>
+        <div class="progress-step" title="Prestigio y Sueldos"></div>
+        <div class="progress-step" title="Victoria por 100 Puntos"></div>
+        <div class="progress-step" title="Victoria por SuperCopa"></div>
+    </div>
+</header>
+
+<main id="screenContainer">
+    <div class="screen active" data-phase="0">
+        <div class="phase-tag">Paso 1: Resolución de la Liga</div>
+        <h2>👑 Coronando al Campeón</h2>
+        <div class="content-box">
+            <p>Una vez se ha acabado la temporada, el mánager que tenga su marcador de puntos en un número más alto es el <span class="highlight-gold">campeón de la temporada</span>.</p>
+            <ul>
+                <li><strong>Desempate:</strong> En el caso de que dos o más equipos acaben con la misma cantidad de puntos, simplemente tirad un dado cada uno para determinar en qué orden habéis acabado la temporada.</li>
+                <li><strong>Premio del Campeón:</strong> El campeón toma una carta de SuperCopa (SuperCup). <span class="highlight-red">¡NO miréis la carta de SuperCopa!</span>.</li>
+                <li><strong>Bonus de Capitán:</strong> Repartid los Bonus de capitán a sus nuevos propietarios según la posición en la que ha quedado cada equipo.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="1">
+        <div class="phase-tag">Paso 2: Preparando el futuro</div>
+        <h2>⭐  Prestigio y Ficha de Plantilla</h2>
+        <div class="content-box">
+            <p>El rendimiento en esta temporada define vuestro punto de partida para la próxima:</p>
+            <ul>
+                <li><strong>Nivel de Prestigio:</strong> El marcador de puntos indica qué nivel de prestigio tiene cada club en la siguiente pretemporada. Esto determina los ingresos del estadio y quién puede intentar fichar a jugadores descontentos.</li>
+                <li><strong>Ficha de Plantilla:</strong> En este punto, la ficha de plantilla sólo sirve como punto de partida para la siguiente temporada (aunque lo más probable es que suba unas cuantas posiciones durante la pretemporada) y para ver cuánto hay que pagar en sueldos.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="2">
+        <div class="phase-tag">¿Tenemos un Ganador? (I)</div>
+        <h2>🥇 La Carrera de los 100 Puntos</h2>
+        <div class="content-box">
+            <p>Comprobad los puntos de franquicia/marcador global:</p>
+            <ul>
+                <li><strong>Victoria directa:</strong> Si un mánager llega a 100 puntos o más, se acaba la partida.</li>
+                <li><strong>Empate en la cima:</strong> Si dos mánagers llegan a 100 puntos o más, disputarán la final de la <span class="highlight">SuperMegaCopa</span>.</li>
+            </ul>
+            <p><strong>Reglas de la SuperMegaCopa:</strong></p>
+            <p>Se trata de un único partido, <span class="highlight-red">sin Bonus de capitán ni Eventos clave</span> (Game changers) y con todos los jugadores del equipo disponibles (los lesionados se recuperan). El ganador del partido gana el juego.</p>
+            <p><em>Nota:</em> Si tres o más mánagers llegan a 100 puntos, los dos con más puntos juegan la final. En caso de empate a puntos para entrar, tirad un dado.</p>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="3">
+        <div class="phase-tag">¿Tenemos un Ganador? (II)</div>
+        <h2>🏆 El Camino de la SuperCopa</h2>
+        <div class="content-box">
+            <p>Cuando un mánager tiene <span class="highlight-gold">3 o más cartas de SuperCopa</span>, puede elegir jugar la final de la SuperCop. Puedes decidir no disputarla y guardarte las cartas, pero tendrás que ganar otra temporada y conseguir otra carta para poder disputar la final más adelante.</p>
+            <p><strong>Reglas de la Final de SuperCopa:</strong></p>
+            <ul>
+                <li>Juega con tu mejor equipo (lesionados recuperados). No se usan Eventos clave ni Bonus de capitán.</li>
+                <li>Elige a ciegas 1 de tus cartas de SuperCopa. La carta muestra las estrellas del rival en cada línea.</li>
+                <li>Otro mánager tirará los dados por tu oponente.</li>
+            </ul>
+            <p>Si ganas, <span class="highlight">ganas el juego</span>. Si pierdes, <span class="highlight-red">pierdes todas tus cartas de SuperCopa</span> y tendrás que ganar tres temporadas más para volver a intentarlo.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <button class="btn" id="btnPrev" onclick="changeScreen(-1)" disabled>Anterior</button>
+    <div style="font-family: 'Oswald'; color: var(--text-muted);" id="pageCounter">Fase 1 de 4</div>
+    <button class="btn btn-primary" id="btnNext" onclick="changeScreen(1)">Siguiente</button>
+</footer>
+
+<script>
+    let currentScreen = 0;
+    const screens = document.querySelectorAll('.screen');
+    const steps = document.querySelectorAll('.progress-step');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const pageCounter = document.getElementById('pageCounter');
+
+    function updateUI() {
+        screens.forEach((s, index) => {
+            s.classList.remove('active');
+            if (index === currentScreen) s.classList.add('active');
+        });
+
+        const currentPhase = parseInt(screens[currentScreen].getAttribute('data-phase'));
+        steps.forEach((step, index) => {
+            step.classList.remove('active', 'completed');
+            if (index < currentPhase) step.classList.add('completed');
+            else if (index === currentPhase) step.classList.add('active');
+        });
+
+        btnPrev.disabled = currentScreen === 0;
+        
+        if (currentScreen === screens.length - 1) {
+            btnNext.innerText = "Ir al Menú Principal";
+            btnNext.style.background = "#fff";
+            btnNext.style.color = "#000";
+        } else {
+            btnNext.innerText = "Siguiente";
+            btnNext.style.background = "var(--ui-accent)";
+            btnNext.style.color = "#000";
+        }
+
+        pageCounter.innerText = `Fase ${currentScreen + 1} de ${screens.length}`;
+    }
+
+    function changeScreen(dir) {
+        currentScreen += dir;
+        
+        if (currentScreen >= screens.length) {
+            window.location.href = 'menu.html';
+            return;
+        }
+
+        updateUI();
+    }
+
+    updateUI();
+</script>
+
+</body>
+</html>

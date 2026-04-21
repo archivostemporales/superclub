@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretemporada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ui-dark: #0a0b0c;
+            --ui-card: #151719;
+            --ui-accent: #00ff85; /* Verde neón EA */
+            --ui-blue: #00e5ff;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--ui-dark);
+            background-image: radial-gradient(circle at top right, #14221c, #0a0b0c);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER & PROGRESS */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--ui-accent);
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--text-main);
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .progress-step.active { background: var(--ui-accent); box-shadow: 0 0 10px var(--ui-accent); }
+        .progress-step.completed { background: var(--ui-blue); }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            background: var(--ui-card);
+            border: 1px solid #333;
+            border-left: 4px solid var(--ui-accent);
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: slideIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .screen.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .phase-tag {
+            display: inline-block;
+            background: #222;
+            color: var(--ui-accent);
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border: 1px solid var(--ui-accent);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+        }
+
+        .content-box {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .content-box ul {
+            background: rgba(0,0,0,0.4);
+            padding: 20px 20px 20px 40px;
+            border-radius: 5px;
+            border-left: 2px solid var(--ui-blue);
+        }
+
+        .content-box li { margin-bottom: 10px; }
+        .highlight { color: var(--ui-accent); font-weight: bold; }
+
+        /* TABLAS ESTILO EA */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.5);
+        }
+        th, td {
+            padding: 12px; text-align: left; border-bottom: 1px solid #333;
+        }
+        th { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; }
+        td { font-weight: 600; }
+        .money-val { color: var(--ui-accent); }
+
+        /* FOOTER / CONTROLS */
+        footer {
+            background: #000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+        }
+
+        .btn {
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            padding: 12px 30px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .btn:hover { background: #333; border-color: white; }
+        .btn-primary { background: var(--ui-accent); color: black; border: none; }
+        .btn-primary:hover { background: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="header-title">Pretemporada</h1>
+    <div class="progress-container" id="progressBar">
+        <div class="progress-step active" title="Fase 1: Finanzas"></div>
+        <div class="progress-step" title="Fase 2: Entrenamiento"></div>
+        <div class="progress-step" title="Fase 3: Scouting"></div>
+        <div class="progress-step" title="Fase 4: Inversiones"></div>
+        <div class="progress-step" title="Fase 5: Mercado"></div>
+    </div>
+</header>
+
+<main id="screenContainer">
+    <div class="screen active" data-phase="0">
+        <div class="phase-tag">Fase 1 de 5: Finanzas</div>
+        <h2>📈 FASE 1.a. Recompensa de Posición</h2>
+        <div class="content-box">
+            <p>El juego empieza con una pretemporada donde se mejoran todos los departamentos de tu club. La fase de finanzas consta de 4 acciones.</p>
+            <p>Lo primero que se hace después de que se acabe una temporada es repartir las pestañas de Bonus de capitán a los mánagers. En ellas se indica la cantidad que cada mánager recibe como recompensa por la posición en la que ha acabado la liga.</p>
+            <table>
+                <thead><tr><th>Posición</th><th>Premio</th></tr></thead>
+                <tbody>
+                    <tr><td>1º (Campeón)</td><td class="money-val">100 Millones</td></tr>
+                    <tr><td>2º Clasificado</td><td class="money-val">90 Millones</td></tr>
+                    <tr><td>3º Clasificado</td><td class="money-val">80 Millones</td></tr>
+                    <tr><td>4º Clasificado</td><td class="money-val">70 Millones</td></tr>
+                    <tr><td>5º Clasificado</td><td class="money-val">60 Millones</td></tr>
+                    <tr><td>6º Clasificado</td><td class="money-val">50 Millones</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="0">
+        <div class="phase-tag">Fase 1 de 5: Finanzas</div>
+        <h2>🏟️ FASE 1.b. Ingresos de Estadio</h2>
+        <div class="content-box">
+            <p>Repartid el dinero correspondiente según el nivel de vuestro estadio actual y el nivel de prestigio en el que quedó situado vuestro marcador de puntos al final de la temporada:</p>
+            <ul>
+
+                <li><span class="highlight">Aspirante al título</span> (80 a 99 estrellas). <span class="highlight">Campo</span>: 50M. <span class="highlight">Municipal</span>: 75M. <span class="highlight">Estadio</span>: 100M. <span class="highlight">Coliseo</span>: 150M.</li>
+                <li><span class="highlight">Media tabla</span> (60 a 79 estrellas). <span class="highlight">Campo</span>: 40M. <span class="highlight">Municipal</span>: 60M. <span class="highlight">Estadio</span>: 80M. <span class="highlight">Coliseo</span>: 100M.</li>
+                <li><span class="highlight">Consolidado</span> (40 a 59 estrellas). <span class="highlight">Campo</span>: 30M. <span class="highlight">Municipal</span>: 45M. <span class="highlight">Estadio</span>: 60M. <span class="highlight">Coliseo</span>: 75M.</li>
+                <li><span class="highlight">Recién ascendido</span> (20 a 39 estrellas). <span class="highlight">Campo</span>: 20M. <span class="highlight">Municipal</span>: 30M. <span class="highlight">Estadio</span>: 40M. <span class="highlight">Coliseo</span>: 50M.</li>
+
+            </ul>
+            <p><i>Nota: Consultad la tabla de vuestra carta de estadio (Campo, Municipal, Estadio o Coliseo) para cobrar los millones correspondientes.</i></p>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="0">
+        <div class="phase-tag">Fase 1 de 5: Finanzas</div>
+        <h2>💰 FASE 1.c. Pago de Sueldos</h2>
+        <div class="content-box">
+            <p>No se puede ganar dinero sin gastar, y tener un equipo fuerte no sale gratis.</p>
+            <p>Instrucciones de pago:</p>
+            <ul>
+                <li>Paga <span class="highlight">1M por cada estrella llena</span> que tengan los jugadores de tu equipo.</li>
+                <li>Debes incluir a los porteros (excepto el guardameta por defecto).</li>
+                <li>Usa el número total que indica tu ficha de plantilla para agilizar el cálculo.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="0">
+        <div class="phase-tag">Fase 1 de 5: Finanzas</div>
+        <h2>😡 FASE 1.d. Jugadores Descontentos</h2>
+        <div class="content-box">
+            <p>Tu habilidad para mantener contentos a tus jugadores depende de tu nivel de prestigio:</p>
+            <ul>
+
+                <li><strong>Aspirante al título:</strong> Todos los jugadores están contentos. ⭐⭐⭐⭐⭐⭐</li>
+                <li><strong>Media tabla:</strong> Jugadores de hasta 5 estrellas están contentos. ⭐⭐⭐⭐⭐</li>
+                <li><strong>Consolidado:</strong> Jugadores de hasta 4 estrellas están contentos. ⭐⭐⭐⭐</li>
+                <li><strong>Recién ascendido:</strong> Jugadores de hasta 3 estrellas están contentos. ⭐⭐⭐</li>
+
+            </ul>
+            <p>Si has acabado en un nivel por encima de un rival, puedes ofertar por su jugador descontento pagando <span class="highlight">15M por estrella completa</span>. Un mánager solo puede ofertar y recibir oferta por un jugador por temporada.</p>
+            <p><strong>El rival que recibe la oferta debe decidir:</strong></p>
+            <ul>
+                <li>a) Vender al jugador por esa cantidad.</li>
+                <li>b) Negociar un mejor acuerdo.</li>
+                <li>c) Enviar al jugador al banquillo toda la temporada (no jugará).</li>
+            </ul>
+            <p><i>Compensación:</i> El mánager que recibe la oferta puede añadir inmediatamente una estrella a uno de sus jugadores con potencial, venda o no venda al descontento.</p>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="1">
+        <div class="phase-tag">Fase 2 de 5</div>
+        <h2>🏋️‍‍ FASE 2. Entrenamiento</h2>
+        <div class="content-box">
+            <p>Empieza el campeón y se continúa en el orden de las agujas del reloj.</p>
+            <p>Cada mánager empieza con instalaciones básicas (campo de entreno) para rellenar una estrella vacía. Elige al jugador a mejorar y tira el dado. El resultado debe ser igual o mayor a la estrella objetivo:</p>
+            <ul>
+                <li>Para subir a <span class="highlight">2 estrellas</span>, saca un 2 o más. ⭐⭐</li>
+                <li>Para subir a <span class="highlight">3 estrellas</span>, saca un 3 o más. ⭐⭐⭐</li>
+                <li>Para subir a <span class="highlight">4 estrellas</span>, saca un 4 o más. ⭐⭐⭐⭐</li>
+                <li>Para subir a <span class="highlight">5 estrellas</span>, saca un 5 o más. ⭐⭐⭐⭐⭐</li>
+                <li>Para subir a <span class="highlight">6 estrellas</span>, saca un 6. ⭐⭐⭐⭐⭐⭐</li>
+            </ul>
+            <p>A medida que mejoras tus instalaciones, puedes desarrollar a varios jugadores por temporada. Excepción: El <strong>Complejo de entreno</strong> añade una estrella garantizada sin tirar dados.</p>
+
+            <ul>
+                <li><span class="highlight">Terreno de entreno</span> (Gratis). Añade máximo 1 estrella a 1 jugador. ⭐</li>
+                <li><span class="highlight">Recinto de entreno</span> (15M). Añade máximo 2 estrellas a 2 jugadores. ⭐⭐</li>
+                <li><span class="highlight">Centro de entreno</span> (30M). Añade máximo 3 estrellas a 3 jugadores. ⭐⭐⭐</li>
+                <li><span class="highlight">Complejo de entreno</span> (60M). Añade máximo 4 estrellas a 4 jugadores. ⭐⭐⭐⭐</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="screen" data-phase="2">
+        <div class="phase-tag">Fase 3 de 5</div>
+        <h2>🔍 FASE 3. Scouting (Ojeador)</h2>
+        <div class="content-box">
+            <p>Empieza el campeón de la temporada anterior y se continúa en el orden de las agujas del reloj.</p>
+            <p>El proceso es sencillo:</p>
+            <ul>
+                <li>Toma una carta de jugador del continente de tu elección.</li>
+                <li>Decide si quieres ficharlo por el <span class="highlight">precio rebajado</span> indicado con prismáticos (esquina inferior derecha).</li>
+                <li>Si lo descartas, va a la pila de Jugadores inactivos.</li>
+            </ul>
+            <p>Empiezas con un "Scouting local" (ojear a 1 jugador). Si mejoras el departamento en la fase de Inversiones, podrás ojear a varios jugadores.</p>
+
+            <ul>
+                <li><span class="highlight">Scouting local</span> (Gratis). Prueba a 1 jugador.</li>
+                <li><span class="highlight">Scouting regional</span> (15M). Prueba a 2 jugadores.</li>
+                <li><span class="highlight">Scouting nacional</span> (30M). Prueba a 3 jugadores.</li>
+                <li><span class="highlight">Scouting internacional</span> (60M). Prueba a 5 jugadores.</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="screen" data-phase="3">
+        <div class="phase-tag">Fase 4 de 5</div>
+        <h2>📝 FASE 4. Inversiones</h2>
+        <div class="content-box">
+            <p>Inversión a largo plazo. Empieza el campeón y se sigue en el sentido de las agujas del reloj.</p>
+            <ul>
+                <li>Puedes realizar un <span class="highlight">máximo de dos acciones</span> por pretemporada, pero <strong>no en el mismo departamento</strong>.</li>
+                <li>No puedes subir dos niveles de golpe.</li>
+                <li>Puedes invertir en: Entrenamiento, Scouting, Estadio o Contratar Empleados del club.</li>
+            </ul>
+            <p><strong>Reglas de Empleados:</strong> Toma 2 cartas y contrata a 1 o ninguno. Máximo de 3 empleados por equipo. No se pueden vender al banco, pero sí negociar con otros mánagers. Se pueden despedir sin recibir compensación alguna.</p>
+        </div>
+    </div>
+
+    <div class="screen" data-phase="4">
+        <div class="phase-tag">Fase 5 de 5</div>
+        <h2>🤝 FASE 5. Último Día de Mercado</h2>
+        <div class="content-box">
+            <p>Habrá varios jugadores extranjeros disponibles (uno más del número total de mánagers).</p>
+            <ul>
+                <li>Empieza el campeón destapando una carta de cualquier continente.</li>
+                <li>Se inicia una <span class="highlight">subasta intensa</span> partiendo del precio mínimo (apretón de manos).</li>
+                <li>Si hay empate en la oferta, ficha por el equipo con la plantilla más fuerte.</li>
+                <li>Sigue el siguiente mánager destapando otra carta hasta volver al campeón.</li>
+            </ul>
+            <p><strong>Operaciones bancarias:</strong> Puedes tener un máximo de 23 jugadores. En cualquier momento puedes vender jugadores al banco por su precio de scouting (prismáticos) y usar a los jugadores como moneda de cambio. ¡Acuérdate de bajar tu ficha de plantilla!.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <button class="btn" id="btnPrev" onclick="changeScreen(-1)" disabled>Anterior</button>
+    <div style="font-family: 'Oswald'; color: var(--text-muted);" id="pageCounter">Pantalla 1 de 8</div>
+    <button class="btn btn-primary" id="btnNext" onclick="changeScreen(1)">Siguiente</button>
+</footer>
+
+<script>
+    let currentScreen = 0;
+    const screens = document.querySelectorAll('.screen');
+    const steps = document.querySelectorAll('.progress-step');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const pageCounter = document.getElementById('pageCounter');
+
+    function updateUI() {
+        // Update screens
+        screens.forEach((s, index) => {
+            s.classList.remove('active');
+            if (index === currentScreen) s.classList.add('active');
+        });
+
+        // Update progress bar based on data-phase attribute
+        const currentPhase = parseInt(screens[currentScreen].getAttribute('data-phase'));
+        steps.forEach((step, index) => {
+            step.classList.remove('active', 'completed');
+            if (index < currentPhase) step.classList.add('completed');
+            else if (index === currentPhase) step.classList.add('active');
+        });
+
+        // Update buttons & counter
+        btnPrev.disabled = currentScreen === 0;
+        
+        if (currentScreen === screens.length - 1) {
+            btnNext.innerText = "Ir a menú";
+            btnNext.style.background = "#fff";
+        } else {
+            btnNext.innerText = "Siguiente";
+            btnNext.style.background = "var(--ui-accent)";
+        }
+
+        pageCounter.innerText = `Pantalla ${currentScreen + 1} de ${screens.length}`;
+    }
+
+function changeScreen(dir) {
+        currentScreen += dir;
+        
+        if (currentScreen >= screens.length) {
+            // Redirige al menú principal
+            window.location.href = 'menu.html';
+            return;
+        }
+
+        updateUI();
+    }
+
+    // Init
+    updateUI();
+</script>
+
+</body>
+</html>

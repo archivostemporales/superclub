@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superclub - Intro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ea-neon: #00ff85;
+            --ea-dark: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--ea-dark);
+            color: white;
+            font-family: 'Chakra Petch', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* FONDO DINÁMICO */
+        .bg-video-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a2a24 0%, var(--ea-dark) 80%);
+            z-index: -1;
+        }
+
+        .lights {
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        /* ESTADO INICIAL: BOTÓN INICIAR */
+        #start-container {
+            text-align: center;
+            z-index: 10;
+            transition: opacity 0.8s ease;
+        }
+
+        .btn-start {
+            background: none;
+            border: 3px solid white;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .btn-start:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        /* ANIMACIÓN DE INTRODUCCIÓN */
+        #intro-animation {
+            display: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .logo-main {
+            font-family: 'Oswald', sans-serif;
+            font-size: 8rem;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin: 0;
+            opacity: 0;
+            filter: blur(20px);
+            transform: scale(1.5);
+        }
+
+        .logo-super { color: white; }
+        .logo-club { color: var(--ea-neon); }
+
+        .tagline {
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: #888;
+            opacity: 0;
+            margin-top: -20px;
+        }
+
+        /* KEYFRAMES ANIMACIÓN TIPO EA */
+        @keyframes revealLogo {
+            0% { opacity: 0; filter: blur(20px); transform: scale(1.5); }
+            50% { opacity: 1; filter: blur(0); transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-logo { animation: revealLogo 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+        .animate-tagline { animation: fadeIn 1s ease 1s forwards; }
+
+        /* BOTÓN CONTINUAR FINAL */
+        #continue-container {
+            display: none;
+            margin-top: 50px;
+            opacity: 0;
+        }
+
+        .btn-continue {
+            background: var(--ea-neon);
+            border: none;
+            color: black;
+            padding: 15px 40px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+            transition: 0.3s;
+        }
+
+        .btn-continue:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        /* AUDIO ELEMENT */
+        #bg-music { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-video-overlay"></div>
+    <div class="lights"></div>
+
+    <audio id="bg-music" src="audio/music.mp3" preload="auto"></audio>
+
+    <div id="start-container">
+        <button class="btn-start" onclick="startIntro()">Iniciar Juego</button>
+    </div>
+
+    <div id="intro-animation">
+        <h1 class="logo-main" id="logo">
+            <span class="logo-super">Super</span><span class="logo-club">club</span>
+        </h1>
+        <p class="tagline" id="tagline">The Football Manager Board Game</p>
+        
+        <div id="continue-container">
+            <button class="btn-continue" onclick="goToMenu()">Continuar</button>
+        </div>
+    </div>
+
+    <script>
+        function startIntro() {
+            // Ocultar botón inicio
+            document.getElementById('start-container').style.opacity = '0';
+            
+            // Reproducir música
+            const music = document.getElementById('bg-music');
+            music.play().catch(e => console.log("Audio play falló, requiere interacción"));
+
+            setTimeout(() => {
+                document.getElementById('start-container').style.display = 'none';
+                
+                // Mostrar y animar logo
+                const intro = document.getElementById('intro-animation');
+                intro.style.display = 'block';
+                
+                document.getElementById('logo').classList.add('animate-logo');
+                document.getElementById('tagline').classList.add('animate-tagline');
+
+                // Mostrar botón continuar después de 3 segundos
+                setTimeout(() => {
+                    const cont = document.getElementById('continue-container');
+                    cont.style.display = 'block';
+                    cont.style.animation = 'fadeIn 1s forwards';
+                }, 2500);
+
+            }, 800);
+        }
+
+        function goToMenu() {
+            // Transición de salida suave
+            document.body.style.transition = 'opacity 1s';
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'menu.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
